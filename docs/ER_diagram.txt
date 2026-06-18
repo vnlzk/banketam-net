@@ -1,0 +1,43 @@
+ER-диаграмма проекта «Банкетам.Нет»
+
+USERS
+- id PK
+- login UNIQUE
+- password_hash
+- full_name
+- phone
+- email
+- created_at
+
+ROOMS
+- id PK
+- name
+- type
+- capacity
+- price
+- description
+- image
+
+RESERVATIONS
+- id PK
+- user_id FK -> users.id
+- room_id FK -> rooms.id
+- banquet_date
+- payment_method
+- status: new / appointed / completed
+- created_at
+- updated_at
+
+REVIEWS
+- id PK
+- user_id FK -> users.id
+- reservation_id FK UNIQUE -> reservations.id
+- rating
+- text
+- created_at
+
+Связи:
+users 1 ---- * reservations
+rooms 1 ---- * reservations
+users 1 ---- * reviews
+reservations 1 ---- 0..1 reviews
